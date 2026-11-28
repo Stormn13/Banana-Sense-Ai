@@ -10,7 +10,6 @@ Overripe, and the API adds a shelf-life estimate. React frontend in
 | --- | --- |
 | `frontend/` | React + Vite + Tailwind UI |
 | `backend/` | FastAPI app, routes under `/api` |
-| `api/index.py` | Vercel serverless entry point (imports `backend.main:app`) |
 | `src/numpy_model.py` | TensorFlow-free inference used in production |
 | `models/banana_sense_ai_final.keras` | trained model (source of truth) |
 | `models/banana_sense_ai_final.npz` | NumPy export of that model, used at runtime |
@@ -41,14 +40,22 @@ npm run dev                      # http://localhost:5173, proxies /api to :8000
 
 ## Deploy to Vercel
 
-The repo is set up for one Vercel project that serves both the static frontend
-and the Python API on the same domain (see [`vercel.json`](vercel.json)).
+The repo deploys as one Vercel project with two
+[services](https://vercel.com/docs/services) on the same domain (see
+[`vercel.json`](vercel.json)):
+
+| Service | Root | Framework | Public path |
+| --- | --- | --- | --- |
+| `api` | `.` | FastAPI, entrypoint `backend.main:app` | `/api/*` |
+| `web` | `frontend` | Vite | everything else |
+
+The browser calls `/api/*` on the same origin, so no service bindings are
+needed. Run both together locally with `vercel dev`.
 
 1. Import the GitHub repo in Vercel (**Add New → Project**).
-2. Leave **Root Directory** as the repo root and **Framework Preset** as
-   *Other*. `vercel.json` already sets the install command, build command and
-   output directory (`frontend/dist`).
-3. Deploy. The frontend is served from `/`, and `/api/*` goes to `api/index.py`.
+2. Leave **Root Directory** as the repo root. Build settings come from each
+   service in `vercel.json`.
+3. Deploy.
 
 Or from the CLI: `npm i -g vercel`, then `vercel` (preview) / `vercel --prod`.
 
