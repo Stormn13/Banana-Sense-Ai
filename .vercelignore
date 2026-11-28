@@ -1,0 +1,9 @@
+.venv
+.commandcode
+data
+noteboks
+models/*.keras
+frontend/node_modules
+frontend/dist
+backend/storage
+**/__pycache__

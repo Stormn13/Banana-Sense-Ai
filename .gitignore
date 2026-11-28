@@ -2,3 +2,4 @@ backend/storage/
 __pycache__/
 *.pyc
 .commandcode/
+.vercel/

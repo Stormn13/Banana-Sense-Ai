@@ -1,8 +1,7 @@
 ﻿import { useCallback, useEffect, useRef, useState } from 'react'
 import {
-  analyzeImage,
   ApiError,
-  uploadImage,
+  predictImage,
   type AnalysisResponse,
 } from './api'
 import {
@@ -34,7 +33,7 @@ const STAGES = [
 
 type StageKey = (typeof STAGES)[number]['key']
 
-type Phase = 'idle' | 'ready' | 'uploading' | 'analyzing' | 'result' | 'error'
+type Phase = 'idle' | 'ready' | 'analyzing' | 'result' | 'error'
 
 function classInk(predictedClass: string) {
   return (
@@ -170,11 +169,9 @@ export default function App() {
   const analyze = useCallback(async () => {
     if (!file) return
     setError(null)
-    setPhase('uploading')
+    setPhase('analyzing')
     try {
-      const upload = await uploadImage(file)
-      setPhase('analyzing')
-      const analysis = await analyzeImage(upload.image_id)
+      const analysis = await predictImage(file)
       setResult(analysis)
       setPhase('result')
     } catch (err) {
@@ -187,7 +184,7 @@ export default function App() {
     }
   }, [file])
 
-  const loading = phase === 'uploading' || phase === 'analyzing'
+  const loading = phase === 'analyzing'
   const activeKey = result
     ? (STAGES.find(
         (s) =>
@@ -337,7 +334,7 @@ export default function App() {
                       role="status"
                     >
                       <Loader2 size={16} strokeWidth={1.5} className="animate-spin" />
-                      {phase === 'uploading' ? 'Uploading image' : 'Grading ripeness'}
+                      Grading ripeness
                     </div>
                   )}
 
@@ -391,7 +388,7 @@ export default function App() {
                         {result.predicted_class}
                       </div>
                       <div className="mono mt-1 text-[11px] text-[var(--ink-muted)]">
-                        image {result.image_id.slice(0, 8)}
+                        {file?.name ?? 'image'}
                       </div>
 
                       <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-2">

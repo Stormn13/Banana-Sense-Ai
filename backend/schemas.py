@@ -8,7 +8,7 @@ class UploadResponse(BaseModel):
 
 
 class AnalysisResponse(BaseModel):
-    image_id: str
+    image_id: str | None
     predicted_class: str
     confidence: float
     shelf_life_days: int

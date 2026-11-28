@@ -1,0 +1,8 @@
+# Training, notebooks and re-exporting model weights (not deployed).
+-r requirements.txt
+tensorflow==2.21.0
+pandas
+scikit-learn
+matplotlib
+seaborn
+opencv-python

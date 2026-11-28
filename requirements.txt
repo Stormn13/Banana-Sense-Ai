@@ -1,11 +1,7 @@
-tensorflow==2.21.0
+# Runtime dependencies for the API (installed by Vercel). Keep this slim:
+# Vercel Python functions have a bundle size limit, so no TensorFlow here.
 fastapi
 uvicorn
 python-multipart
 numpy
-pandas
 Pillow
-scikit-learn
-matplotlib
-seaborn
-opencv-python

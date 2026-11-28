@@ -24,6 +24,7 @@ def save_upload(image: UploadFile) -> Path:
     if suffix not in ALLOWED_SUFFIXES:
         raise InvalidImageError(f"Unsupported image type: {suffix or 'unknown'}")
 
+    UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     path = UPLOAD_DIR / f"{uuid4().hex}{suffix}"
 
     with path.open("wb") as target:
@@ -35,6 +36,9 @@ def save_upload(image: UploadFile) -> Path:
 def resolve_image(image_id: str) -> Path:
     if not _IMAGE_ID_PATTERN.fullmatch(image_id):
         raise InvalidImageError(f"Invalid image id: {image_id}")
+
+    if not UPLOAD_DIR.is_dir():
+        raise ImageNotFoundError(f"No uploaded image with id {image_id}")
 
     for candidate in UPLOAD_DIR.glob(f"{image_id}.*"):
         if candidate.is_file():

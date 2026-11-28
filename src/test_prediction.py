@@ -1,7 +1,10 @@
-from predict import predict_ripeness
+import sys
 from pathlib import Path
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_DIR))
+
+from src.predict import predict_ripeness  # noqa: E402
 
 DATASET_DIR = (
     PROJECT_DIR
